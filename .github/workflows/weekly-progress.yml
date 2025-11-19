@@ -1,0 +1,42 @@
+name: Weekly Progress Snapshot
+
+on:
+  schedule:
+    - cron: '0 3 * * MON'  # 每周一 03:00 UTC
+  workflow_dispatch: {}
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Roll progress snapshot
+        run: |
+          python scripts/roll_progress_snapshot.py
+
+      - name: Sync progress snippet into README
+        run: |
+          python scripts/sync_progress_to_readme.py
+
+      - name: Commit and push changes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "chore(progress): weekly snapshot + README sync"
+            git push
+          else
+            echo "No changes to commit"
+          fi
+

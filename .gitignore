@@ -1,0 +1,31 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.cache
+.pytest_cache/
+.coverage*
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Node/Next build assets
+web/node_modules/
+web/.next/
+web/.turbo/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment & secrets
+.env
+.env.local
+.env.*
+!.env.example
+
+# OS noise
+.DS_Store
+Thumbs.db

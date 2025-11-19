@@ -1,0 +1,27 @@
+version: '3.8'
+
+# 最小化配置 - 只包含 PostgreSQL（Kafka 可选）
+# 使用方式：docker-compose -f docker-compose.minimal.yml up -d
+
+services:
+  # PostgreSQL 数据库
+  postgres:
+    image: postgres:16-alpine
+    container_name: aiautodeal-postgres
+    environment:
+      POSTGRES_USER: aiautodeal
+      POSTGRES_PASSWORD: aiautodeal
+      POSTGRES_DB: aiautodeal
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aiautodeal"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+    driver: local
